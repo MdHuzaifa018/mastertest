@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #3a22bf;
+  --color-primary-dark: #2d1a99;
+  --color-primary-grad: #5a3fe0;
+  --color-primary-grad-2: #6a4bff;
+  --color-muted-accent: #9186e1;
+  --color-primary-bg: rgba(58, 34, 191, 0.1);
+  --color-coral: #ff5a5f;
+  --color-coral-bg: rgba(255, 90, 95, 0.1);
+  --color-gold: #fbbf24;
+  --color-gold-deep: #d99815;
+  --color-background: #ffffff;
+  --color-background-secondary: #f8fafc;
+  --color-surface-purple: #ece9f9;
+  --color-border-primary: #e2e8f0;
+  --color-border-purple: #cac4ed;
+  --color-text-primary: #1e1e1e;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748b;
+
+  /* Legacy alias vars & CBT Exam Palette Tokens */
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-muted: #f1f5f9;
+  --brand-navy: #181042;
+  --brand-navy-deep: #0b0f24;
+  --brand-primary: #3a22bf;
+  --brand-primary-hover: #2d1a99;
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --status-answered: #16a34a;
+  --status-not-answered: #dc2626;
+  --status-review: #d97706;
+  --status-not-visited: #94a3b8;
+}
+
+@layer base {
+  html {
+    font-family: 'Noto Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: 'Bricolage Grotesque', 'Noto Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #f1f5f9;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #cac4ed;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #9186e1;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .safe-vh {
+    min-height: 100dvh;
+  }
+
+  .bg-exam-grid {
+    background-image:
+      linear-gradient(to right, rgba(58, 34, 191, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(58, 34, 191, 0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .tr-hero-mesh {
+    background-color: #f6f4ff;
+    background-image:
+      radial-gradient(at 14% 20%, rgba(58, 34, 191, 0.16) 0px, transparent 48%),
+      radial-gradient(at 86% 18%, rgba(255, 90, 95, 0.14) 0px, transparent 45%),
+      radial-gradient(at 76% 82%, rgba(251, 191, 36, 0.14) 0px, transparent 48%),
+      radial-gradient(at 22% 84%, rgba(145, 134, 225, 0.16) 0px, transparent 50%);
+  }
+
+  .tr-gradient-text {
+    background: linear-gradient(96deg, #3a22bf 0%, #6a4bff 42%, #ff5a5f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .tr-dark-bento {
+    background: linear-gradient(135deg, #181042 0%, #2a1a86 52%, #3a22bf 100%);
+  }
+
+  .tr-dot-grid {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .tr-pulse-ring {
+    animation: tr-pulse 2.4s ease-out infinite;
+  }
+
+  .tr-sheen {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tr-sheen::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+    transition: transform 0.75s ease;
+    pointer-events: none;
+  }
+
+  .tr-sheen:hover::after {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes tr-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 90, 95, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(255, 90, 95, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 90, 95, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .tr-pulse-ring {
+    animation: none !important;
+  }
+}

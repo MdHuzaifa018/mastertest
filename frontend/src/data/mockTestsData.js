@@ -1,0 +1,330 @@
+// Verified metadata for all 34 active test modules on mastertest.in (zero embedded questions/answers).
+// Paper sets, questions, and answer evaluation are served by backend REST APIs (src/services/examApi.js).
+
+function createBoardTestConfig({ slug, title, subtitle, classLevel, stream, officialQuestions = 100, defaultLanguage = 'hi', bilingual }) {
+  const isClass10 = classLevel === 10;
+  const isBilingual =
+    bilingual !== undefined
+      ? bilingual
+      : !isClass10 && slug !== 'class-12-hindi' && slug !== 'class-12-english';
+
+  return {
+    slug,
+    title,
+    subtitle,
+    category: isClass10 ? 'BSEB Class 10' : `BSEB Class 12 · ${stream}`,
+    officialQuestions,
+    durationMinutes: 60,
+    positiveMarks: 1,
+    negativeMarks: 0,
+    totalMarks: officialQuestions,
+    passPercentage: isClass10 ? 33 : 60,
+    bilingual: isBilingual,
+    defaultLanguage,
+    rules: [
+      `BSEB objective paper pattern: ${officialQuestions} questions in 60 minutes.`,
+      '+1 mark for every correct answer; no negative marking.',
+      `Qualifying benchmark: ${isClass10 ? '33%' : '60%'} overall accuracy.`,
+      'Use Mark for Review and Clear Response anytime before final submission.',
+    ],
+  };
+}
+
+export const MOCK_TEST_CONFIGS = {
+  'bihar-daroga': {
+    slug: 'bihar-daroga',
+    title: 'Bihar Daroga (Mock Test)',
+    subtitle: 'Pre Police Exam Practice',
+    category: 'Bihar State Exam',
+    officialQuestions: 100,
+    durationMinutes: 120,
+    positiveMarks: 2,
+    negativeMarks: 0.2,
+    totalMarks: 200,
+    passPercentage: 60,
+    bilingual: true,
+    defaultLanguage: 'hi',
+    rules: [
+      '100 objective questions carrying 2 marks each (Total: 200 Marks).',
+      'Negative marking: -0.20 marks per incorrect answer.',
+      'Duration: 2 Hrs (120 minutes). Paper Sets 1 & 2 active; Sets 3 & 4 locked.',
+      'Pass threshold: >= 60%. Language selectable before starting.',
+    ],
+  },
+
+  'bihar-police': {
+    slug: 'bihar-police',
+    title: 'Bihar Police Mock Test',
+    subtitle: 'Bihar Police Constable - Mock Test / बिहार पुलिस आरक्षी - मॉक टेस्ट',
+    category: 'Bihar State Exam',
+    officialQuestions: 100,
+    durationMinutes: 120,
+    positiveMarks: 1,
+    negativeMarks: 0,
+    totalMarks: 100,
+    passPercentage: 60,
+    bilingual: true,
+    defaultLanguage: 'hi',
+    sectionBreakdown: [
+      'Social Science (40 Qs)',
+      'Science (25 Qs)',
+      'Mathematics (10 Qs)',
+      'Hindi (10 Qs)',
+      'English (5 Qs)',
+      'Current Affairs (10 Qs)',
+    ],
+    rules: [
+      '100 questions across 6 sections; +1 mark per correct answer.',
+      'No negative marking applied.',
+      'Duration: 120 minutes. Bilingual HI/EN toggle available. Pass threshold >= 60%.',
+    ],
+  },
+
+  bstet: {
+    slug: 'bstet',
+    title: 'Bihar STET Mock Test',
+    subtitle: 'Bihar STET Art & Teaching pyq 20+ sets',
+    category: 'Bihar State Exam',
+    officialQuestions: 50,
+    durationMinutes: 50,
+    positiveMarks: 1,
+    negativeMarks: 0,
+    totalMarks: 50,
+    passPercentage: 60,
+    bilingual: false,
+    defaultLanguage: 'hi',
+    sectionBreakdown: [
+      'Art of Teaching (30 Qs)',
+      'Reasoning (7 Qs)',
+      'Mathematics (7 Qs)',
+      'General Knowledge (6 Qs)',
+    ],
+    rules: [
+      '50 questions in 50 minutes (+1 mark each, no negative marking).',
+      'Covers Art of Teaching, Reasoning, Mathematics & General Knowledge. Pass threshold >= 60%.',
+    ],
+  },
+
+  'group-d': {
+    slug: 'group-d',
+    title: 'RRB Group D Mock Test',
+    subtitle: 'Indian Railways Recruitment / भारतीय रेलवे भर्ती',
+    category: 'Railways',
+    officialQuestions: 100,
+    durationMinutes: 90,
+    positiveMarks: 1,
+    negativeMarks: 0.33,
+    totalMarks: 100,
+    passPercentage: 60,
+    bilingual: true,
+    defaultLanguage: 'hi',
+    sectionBreakdown: [
+      'Mathematics (25 Qs)',
+      'Reasoning (30 Qs)',
+      'General Science (25 Qs)',
+      'Current Affairs (20 Qs)',
+    ],
+    rules: [
+      '100 questions in 90 minutes (+1 mark for correct answer).',
+      'Negative marking: -1/3 (-0.33) per wrong answer. Pass threshold >= 60%.',
+    ],
+  },
+
+  'ssc-gd': {
+    slug: 'ssc-gd',
+    title: 'SSC GD Mock Test',
+    subtitle: 'Constable General Duty (English)',
+    category: 'SSC',
+    officialQuestions: 80,
+    durationMinutes: 60,
+    positiveMarks: 1,
+    negativeMarks: 0,
+    totalMarks: 80,
+    passPercentage: 60,
+    bilingual: false,
+    defaultLanguage: 'en',
+    sectionBreakdown: [
+      'Mathematics (20 Qs)',
+      'Reasoning (20 Qs)',
+      'General Knowledge (20 Qs)',
+      'English (20 Qs)',
+    ],
+    rules: [
+      '80 questions in 60 minutes (+1 mark each, no negative marking).',
+      'English medium Constable General Duty paper. Pass threshold >= 60%.',
+    ],
+  },
+
+  'ssc-gd-hindi': {
+    slug: 'ssc-gd-hindi',
+    title: 'SSC GD Mock Test (Hindi)',
+    subtitle: 'Constable General Duty · हिन्दी माध्यम',
+    category: 'SSC',
+    officialQuestions: 80,
+    durationMinutes: 60,
+    positiveMarks: 1,
+    negativeMarks: 0,
+    totalMarks: 80,
+    passPercentage: 60,
+    bilingual: false,
+    defaultLanguage: 'hi',
+    sectionBreakdown: [
+      'गणित (20 Qs)',
+      'तर्कशक्ति (20 Qs)',
+      'सामान्य ज्ञान (20 Qs)',
+      'हिन्दी (20 Qs)',
+    ],
+    rules: [
+      '80 प्रश्न, 60 मिनट (प्रत्येक सही उत्तर +1 अंक, कोई नकारात्मक अंकन नहीं)।',
+      'उत्तीर्ण मानदंड >= 60%।',
+    ],
+  },
+
+  sscmts: {
+    slug: 'sscmts',
+    title: 'SSC MTS Mock Test',
+    subtitle: 'Staff Selection Commission / कर्मचारी चयन आयोग',
+    category: 'SSC',
+    officialQuestions: 90,
+    durationMinutes: 90,
+    positiveMarks: 3,
+    negativeMarks: 0,
+    totalMarks: 270,
+    passPercentage: 60,
+    bilingual: true,
+    defaultLanguage: 'en',
+    sectionBreakdown: [
+      'Mathematics (20 Qs)',
+      'Reasoning (20 Qs)',
+      'General Knowledge (25 Qs)',
+      'English (20 Qs)',
+      'Comprehension (5 Qs)',
+    ],
+    rules: [
+      '90 objective questions carrying +3 marks each (Total: 270 Marks).',
+      'Duration: 90 minutes with no negative marking. Pass threshold >= 60%.',
+    ],
+  },
+
+  ssccgl: {
+    slug: 'ssccgl',
+    title: 'SSC CGL Mock Test',
+    subtitle: 'Staff Selection Commission - CGL / कर्मचारी चयन आयोग - CGL',
+    category: 'SSC',
+    officialQuestions: 100,
+    durationMinutes: 60,
+    positiveMarks: 2,
+    negativeMarks: 0.5,
+    totalMarks: 200,
+    passPercentage: 60,
+    bilingual: true,
+    defaultLanguage: 'en',
+    sectionalTimers: [
+      { id: 'Mathematics', label: 'Mathematics', minutes: 15 },
+      { id: 'Reasoning', label: 'Reasoning', minutes: 15 },
+      { id: 'General Knowledge', label: 'General Knowledge', minutes: 15 },
+      { id: 'English', label: 'English', minutes: 15 },
+    ],
+    rules: [
+      '100 questions across 4 locked 15-minute sections (60 minutes total).',
+      'Once a section timer ends or you advance, previous sections lock.',
+      'Marking scheme: +2.00 correct, -0.50 negative marking (200 Marks).',
+    ],
+  },
+
+  sscchsl: {
+    slug: 'sscchsl',
+    title: 'SSC CHSL Mock Test',
+    subtitle: 'Staff Selection Commission - CHSL / कर्मचारी चयन आयोग - CHSL',
+    category: 'SSC',
+    officialQuestions: 100,
+    durationMinutes: 60,
+    positiveMarks: 2,
+    negativeMarks: 0.5,
+    totalMarks: 200,
+    passPercentage: 60,
+    bilingual: true,
+    defaultLanguage: 'en',
+    sectionBreakdown: [
+      'Mathematics (25 Qs)',
+      'Reasoning (25 Qs)',
+      'General Knowledge (25 Qs)',
+      'English (20 Qs) + Comprehension (5 Qs)',
+    ],
+    rules: [
+      '100 questions in 60 minutes (Total: 200 Marks).',
+      'Marking scheme: +2.00 correct, -0.50 negative marking. Pass threshold >= 60%.',
+    ],
+  },
+
+  'current-affairs-2026': {
+    slug: 'current-affairs-2026',
+    title: 'Current Affairs 2026',
+    subtitle: 'Stay Updated with 2026 Events / 2026 की घटनाओं के साथ अपडेट रहें',
+    category: 'Current Affairs',
+    officialQuestions: 50,
+    durationMinutes: 30,
+    positiveMarks: 1,
+    negativeMarks: 0,
+    totalMarks: 50,
+    passPercentage: 60,
+    bilingual: true,
+    defaultLanguage: 'hi',
+    rules: [
+      '50 curated current affairs questions in 30 minutes.',
+      '+1 mark per correct answer; no negative marking. Pass threshold >= 60%.',
+    ],
+  },
+
+  'daily-current-affairs': {
+    slug: 'daily-current-affairs',
+    title: 'Daily Current Affairs Quiz',
+    subtitle: 'Test Your Knowledge / दैनिक सामयिकी क्विज़',
+    category: 'Current Affairs',
+    officialQuestions: 10,
+    durationMinutes: 30,
+    positiveMarks: 1,
+    negativeMarks: 0,
+    totalMarks: 10,
+    passPercentage: 60,
+    bilingual: true,
+    defaultLanguage: 'hi',
+    rules: [
+      '10 active questions in 30 minutes (+1 mark, no negative marking).',
+      'Bilingual HI/EN toggle supported. Pass threshold >= 60%.',
+    ],
+  },
+
+  // BSEB Class 10 (6)
+  'class-10-math': createBoardTestConfig({ slug: 'class-10-math', title: 'BSEB Class 10 Math Mock Test', subtitle: 'Bihar School Examination Board - 2026', classLevel: 10 }),
+  'class-10-hindi': createBoardTestConfig({ slug: 'class-10-hindi', title: 'हिंदी मॉक टेस्ट (कक्षा 10)', subtitle: 'बिहार विद्यालय परीक्षा समिति - कक्षा 10', classLevel: 10 }),
+  'class-10-sanskrit': createBoardTestConfig({ slug: 'class-10-sanskrit', title: 'संस्कृत मॉक टेस्ट (कक्षा 10)', subtitle: 'बिहार विद्यालय परीक्षा समिति - कक्षा 10', classLevel: 10 }),
+  'class-10-science': createBoardTestConfig({ slug: 'class-10-science', title: 'विज्ञान मॉक टेस्ट (कक्षा 10)', subtitle: 'बिहार विद्यालय परीक्षा समिति - कक्षा १०', classLevel: 10 }),
+  'class-10-english': createBoardTestConfig({ slug: 'class-10-english', title: 'English Mock Test (Class 10)', subtitle: 'Bihar School Examination Board - Class 10', classLevel: 10, defaultLanguage: 'en' }),
+  'class-10-social-science': createBoardTestConfig({ slug: 'class-10-social-science', title: 'सामाजिक विज्ञान मॉक टेस्ट (कक्षा 10)', subtitle: 'बिहार विद्यालय परीक्षा समिति - कक्षा 10', classLevel: 10, officialQuestions: 36 }),
+
+  // BSEB Class 12 (17 + spelling aliases)
+  'class-12-physics': createBoardTestConfig({ slug: 'class-12-physics', title: 'Physics 12th / भौतिकी 12वीं', subtitle: 'Class 12 Physics Science Quiz', classLevel: 12, stream: 'Science' }),
+  'class-12-chemistry': createBoardTestConfig({ slug: 'class-12-chemistry', title: 'Chemistry 12th / रसायन विज्ञान 12वीं', subtitle: 'Class 12 Chemistry Science Quiz', classLevel: 12, stream: 'Science' }),
+  'class-12-boilogy': createBoardTestConfig({ slug: 'class-12-boilogy', title: 'Biology 12th / जीव विज्ञान 12वीं', subtitle: 'Class 12 Biology Science Quiz', classLevel: 12, stream: 'Science' }),
+  'class-12-biology': createBoardTestConfig({ slug: 'class-12-biology', title: 'Biology 12th / जीव विज्ञान 12वीं', subtitle: 'Class 12 Biology Science Quiz', classLevel: 12, stream: 'Science' }),
+  'class-12-math': createBoardTestConfig({ slug: 'class-12-math', title: 'Mathematics 12th / गणित 12वीं', subtitle: 'Class 12 Mathematics Quiz', classLevel: 12, stream: 'Science' }),
+  'class-12-accountancy': createBoardTestConfig({ slug: 'class-12-accountancy', title: 'Accountancy 12th / लेखाशास्त्र 12वीं', subtitle: 'Class 12 Accountancy Quiz', classLevel: 12, stream: 'Commerce' }),
+  'class-12-business': createBoardTestConfig({ slug: 'class-12-business', title: 'Business Studies 12th / व्यवसाय अध्ययन 12वीं', subtitle: 'Class 12 Business Studies Quiz', classLevel: 12, stream: 'Commerce' }),
+  'class-12-economics': createBoardTestConfig({ slug: 'class-12-economics', title: 'Economics 12th / अर्थशास्त्र 12वीं', subtitle: 'Class 12 Economics Quiz', classLevel: 12, stream: 'Commerce' }),
+  'class-12-entepreneurship': createBoardTestConfig({ slug: 'class-12-entepreneurship', title: 'Entrepreneurship 12th / उद्यमशीलता 12वीं', subtitle: 'Class 12 Entrepreneurship Quiz', classLevel: 12, stream: 'Commerce' }),
+  'class-12-entrepreneurship': createBoardTestConfig({ slug: 'class-12-entrepreneurship', title: 'Entrepreneurship 12th / उद्यमशीलता 12वीं', subtitle: 'Class 12 Entrepreneurship Quiz', classLevel: 12, stream: 'Commerce' }),
+  'class-12-hindi': createBoardTestConfig({ slug: 'class-12-hindi', title: 'हिंदी 12वीं', subtitle: 'कक्षा 12 हिंदी प्रश्नोत्तरी (आरोह + वितान)', classLevel: 12, stream: 'Arts & Languages', bilingual: false }),
+  'class-12-english': createBoardTestConfig({ slug: 'class-12-english', title: 'English 12th', subtitle: 'Class 12 English Quiz', classLevel: 12, stream: 'Arts & Languages', defaultLanguage: 'en', bilingual: false }),
+  'class-12-history': createBoardTestConfig({ slug: 'class-12-history', title: 'History 12th / इतिहास 12वीं', subtitle: 'Class 12 History Quiz', classLevel: 12, stream: 'Arts & Languages' }),
+  'class-12-political-science': createBoardTestConfig({ slug: 'class-12-political-science', title: 'Political Science 12th / राजनीति विज्ञान 12वीं', subtitle: 'Class 12 Political Science Quiz', classLevel: 12, stream: 'Arts & Languages' }),
+  'class-12-geography': createBoardTestConfig({ slug: 'class-12-geography', title: 'Geography 12th / भूगोल 12वीं', subtitle: 'Class 12 Geography Quiz', classLevel: 12, stream: 'Arts & Languages' }),
+  'class-12-sociology': createBoardTestConfig({ slug: 'class-12-sociology', title: 'Sociology 12th / समाजशास्त्र 12वीं', subtitle: 'Class 12 Sociology Quiz', classLevel: 12, stream: 'Arts & Languages' }),
+  'class-12-psychology': createBoardTestConfig({ slug: 'class-12-psychology', title: 'Psychology 12th / मनोविज्ञान 12वीं', subtitle: 'Class 12 Psychology Quiz', classLevel: 12, stream: 'Arts & Languages' }),
+  'class-12-philosophy': createBoardTestConfig({ slug: 'class-12-philosophy', title: 'Philosophy 12th / दर्शनशास्त्र 12वीं', subtitle: 'Class 12 Philosophy Quiz', classLevel: 12, stream: 'Arts & Languages' }),
+  'class-12-home-science': createBoardTestConfig({ slug: 'class-12-home-science', title: 'Home Science 12th / गृह विज्ञान 12वीं', subtitle: 'Class 12 Home Science Quiz', classLevel: 12, stream: 'Arts & Languages' }),
+};
+
+export function getMockTestConfig(slug) {
+  return MOCK_TEST_CONFIGS[slug] || null;
+}
