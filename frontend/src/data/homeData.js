@@ -1,8 +1,8 @@
 // 100% Verified Content from https://www.mastertest.in/ (see docs/mastertest-content-audit.md)
-// Tightened, decluttered copy with centralized image paths and 100% compatible export shapes.
+// Branded for ExamNexa (Practice · Prepare · Succeed) with Midnight Navy + Electric Blue + Amber/Orange tokens.
 
 export const HOME_HERO = {
-  statusLabel: 'Welcome to ExamMaster · 100% Free',
+  statusLabel: 'Welcome to ExamNexa · Practice · Prepare · Succeed',
   headline: 'Your Journey to Success Begins Here',
   subtitle: 'Free bilingual mock tests for Bihar, SSC, Railway & BSEB exams.',
   primaryCta: { label: 'Get Started Free', to: '/#popular-series' },
@@ -22,9 +22,9 @@ export const HERO_SLIDES = [
     tag: 'Bihar State Exams',
     badgeLabel: '3 ACTIVE · 2 SOON',
     badgeVariant: 'live',
-    accentTheme: 'indigo',
-    gradientClass: 'from-[#181042] via-[#2A1A86] to-[#3A22BF]',
-    accentPillClass: 'bg-[#FF5A5F]/15 text-[#FF8A8E] border-[#FF5A5F]/30',
+    accentTheme: 'navy',
+    gradientClass: 'from-[#041030] via-[#061844] to-[#0052D4]',
+    accentPillClass: 'bg-[#FF6D00]/15 text-[#FFB300] border-[#FF6D00]/35',
     image: '/images/hero-showcase.jpg',
     title: 'Bihar Daroga, Police & STET',
     subtitle: 'Timed BPSSC Daroga, Bihar Police & STET tests — 100% free.',
@@ -62,9 +62,9 @@ export const HERO_SLIDES = [
     tag: 'SSC PYQ Series',
     badgeLabel: '5 ACTIVE TESTS',
     badgeVariant: 'popular',
-    accentTheme: 'royal',
-    gradientClass: 'from-[#221478] via-[#3A22BF] to-[#5A3FE0]',
-    accentPillClass: 'bg-[#FBBF24]/20 text-[#FDE68A] border-[#FBBF24]/35',
+    accentTheme: 'electric',
+    gradientClass: 'from-[#061844] via-[#0A276B] to-[#005CE6]',
+    accentPillClass: 'bg-[#FFB300]/20 text-[#FFE082] border-[#FFB300]/35',
     image: '/images/prep-banner.jpg',
     title: 'SSC CGL, CHSL, MTS & GD',
     subtitle: 'Five active SSC CBT papers with CGL locked sectional timers.',
@@ -102,8 +102,8 @@ export const HERO_SLIDES = [
     tag: 'Bihar Board (BSEB)',
     badgeLabel: '23 SUBJECTS',
     badgeVariant: 'free',
-    accentTheme: 'emerald',
-    gradientClass: 'from-[#141E46] via-[#242F75] to-[#3A22BF]',
+    accentTheme: 'sky',
+    gradientClass: 'from-[#041030] via-[#0A276B] to-[#0077FF]',
     accentPillClass: 'bg-emerald-400/20 text-emerald-200 border-emerald-400/35',
     image: '/images/hero-showcase.jpg',
     title: 'BSEB 10th & 12th Mock Tests',
@@ -142,9 +142,9 @@ export const HERO_SLIDES = [
     tag: 'Railway & Current Affairs',
     badgeLabel: 'LIVE BILINGUAL',
     badgeVariant: 'live',
-    accentTheme: 'coral',
-    gradientClass: 'from-[#1B124F] via-[#311F8F] to-[#4A2FCE]',
-    accentPillClass: 'bg-[#FF5A5F]/20 text-[#FFD1D3] border-[#FF5A5F]/35',
+    accentTheme: 'cyan',
+    gradientClass: 'from-[#061844] via-[#003E9E] to-[#0077FF]',
+    accentPillClass: 'bg-[#38B6FF]/20 text-[#BAE6FD] border-[#38B6FF]/35',
     image: '/images/prep-banner.jpg',
     title: 'RRB Group D & Current Affairs',
     subtitle: 'RRB Group D CBT plus bilingual 2026 Current Affairs quizzes.',
@@ -182,9 +182,9 @@ export const HERO_SLIDES = [
     tag: "Notes & Previews",
     badgeLabel: '4 PDFs + PREVIEWS',
     badgeVariant: 'free',
-    accentTheme: 'gold',
-    gradientClass: 'from-[#0F0B26] via-[#22166E] to-[#3A22BF]',
-    accentPillClass: 'bg-[#FBBF24]/20 text-[#FDE68A] border-[#FBBF24]/35',
+    accentTheme: 'amber',
+    gradientClass: 'from-[#041030] via-[#061844] to-[#003E9E]',
+    accentPillClass: 'bg-[#FFB300]/20 text-[#FFE082] border-[#FFB300]/35',
     image: '/images/hero-showcase.jpg',
     title: "Teacher's Notes & Upcoming Exams",
     subtitle: 'English Grammar PDFs plus UPSC and NEET upcoming previews.',
@@ -200,14 +200,14 @@ export const HERO_SLIDES = [
       },
       {
         name: 'UPSC 10 YEAR+ PYQ',
-        meta: 'Coming Soon on mastertest.in',
+        meta: 'Coming Soon on ExamNexa',
         sourceRoute: '/upsc',
         to: '/#prep-categories',
         categoryTab: 'notes-coming-soon',
       },
       {
         name: 'NEET 10YEAR+ PYQ',
-        meta: 'Coming Soon on mastertest.in',
+        meta: 'Coming Soon on ExamNexa',
         sourceRoute: '/neet',
         to: '/#prep-categories',
         categoryTab: 'notes-coming-soon',
@@ -563,13 +563,13 @@ export const EXAM_PREP_CATEGORIES = [
   {
     id: 'notes-coming-soon',
     label: 'Notes & Coming Soon',
-    description: "4 Grammar PDFs plus upcoming exam modules.",
+    description: '4 Grammar PDFs plus upcoming exam modules.',
     hubTo: '/#notes',
     items: [
       { title: "My Teacher's Notes (4 PDFs)", meta: 'Amit Niraj Sehgal · Google Drive', status: 'active', sourceRoute: '/nots', to: '/#notes' },
       { title: 'CBSE 10th & 12th Directory', meta: '2 Class 10 Live · 21 Coming Soon', status: 'coming-soon', sourceRoute: '/cbse-10-12', to: '/signup' },
-      { title: 'UPSC 10 YEAR+ PYQ', meta: 'Coming Soon on mastertest.in', status: 'coming-soon', sourceRoute: '/upsc', to: '/signup' },
-      { title: 'NEET 10YEAR+ PYQ', meta: 'Coming Soon on mastertest.in', status: 'coming-soon', sourceRoute: '/neet', to: '/signup' },
+      { title: 'UPSC 10 YEAR+ PYQ', meta: 'Coming Soon on ExamNexa', status: 'coming-soon', sourceRoute: '/upsc', to: '/signup' },
+      { title: 'NEET 10YEAR+ PYQ', meta: 'Coming Soon on ExamNexa', status: 'coming-soon', sourceRoute: '/neet', to: '/signup' },
     ],
   },
 ];
@@ -669,7 +669,7 @@ export const WHY_CHOOSE_FEATURES = [
   {
     id: 'competitive-edge',
     title: '100% Free Web Access',
-    description: 'No paid pricing or subscriptions required.',
+    description: 'No paid pricing or subscriptions required on ExamNexa.',
   },
 ];
 
@@ -678,9 +678,9 @@ export const HOME_TESTIMONIALS = [];
 export const SUPPORT_FAQS = [
   {
     id: 'faq-contact',
-    question: 'How do I contact support?',
+    question: 'How do I contact ExamNexa support?',
     answer:
-      'Use WhatsApp (+91 7520655059 or +91 7631309758) for instant live chat, or email Examnexa2@gmail.com.',
+      'Use WhatsApp (+91 7520655059 or +91 7631309758) in the support section or footer for instant live chat, or email Examnexa2@gmail.com.',
   },
   {
     id: 'faq-24x7',
@@ -694,9 +694,9 @@ export const SUPPORT_FAQS = [
   },
   {
     id: 'faq-pricing',
-    question: 'Are the mock tests on MasterTest free?',
+    question: 'Are the mock tests on ExamNexa free?',
     answer:
-      'Yes. No paid pricing is displayed on mastertest.in — all 34 active tests and 4 Grammar PDFs are 100% free.',
+      'Yes. No paid pricing is displayed — all 34 active tests and 4 Grammar PDFs are 100% free.',
   },
   {
     id: 'faq-bilingual',

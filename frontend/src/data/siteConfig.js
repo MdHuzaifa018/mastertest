@@ -1,10 +1,12 @@
 export const BRAND = {
-  name: 'MasterTest',
+  name: 'ExamNexa',
   companionAppName: 'ExamNexa',
-  heroBadge: 'Welcome to ExamMaster',
+  logoPath: '/images/examnexa-logo.jpg',
+  heroBadge: 'Welcome to ExamNexa',
   tagline: 'Your Journey to Success Begins Here',
-  shortTagline:
-    'Your trusted platform for practice tests, exam preparation, and skill assessment.',
+  shortTagline: 'Practice · Prepare · Succeed',
+  footerDescription:
+    'Practice · Prepare · Succeed. 100% free web access across Bihar, SSC, Railway, Current Affairs, and BSEB Class 10 & 12 mock tests.',
   domain: 'https://www.mastertest.in',
   instagramHandle: '@mastertest2',
   copyrightYear: 2026,
@@ -71,7 +73,7 @@ export const NAV_LINKS = [
 
 export const FOOTER_COLUMNS = [
   {
-    title: 'Explore MasterTest',
+    title: 'Explore ExamNexa',
     links: [
       { label: 'Home', to: '/' },
       { label: 'Explore Exam Categories', to: '/#explore-exams' },
@@ -86,7 +88,7 @@ export const FOOTER_COLUMNS = [
       { label: 'BSEB 10th & 12th Mock Tests', to: '/#bseb-banner' },
       { label: 'Daily Current Affairs', to: '/#current-affairs' },
       { label: "Teacher's Grammar Notes", to: '/#notes' },
-      { label: 'Why MasterTest', to: '/#why-mastertest' },
+      { label: 'Why ExamNexa', to: '/#why-mastertest' },
       { label: 'Support FAQs', to: '/#faq' },
     ],
   },

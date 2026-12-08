@@ -368,26 +368,33 @@ export default function HomePage() {
         tabIndex={0}
         onKeyDown={handleHeroKeyDown}
         aria-roledescription="carousel"
-        aria-label="MasterTest Featured Exam Categories Slider"
+        aria-label="ExamNexa Featured Exam Categories Slider"
         className="relative w-full overflow-hidden text-white focus:outline-none"
       >
-        {/* Hero Background Photo + Deep Indigo Readability Scrim */}
+        {/* Hero Background Photo + ExamNexa Midnight Navy & Electric Blue Scrim */}
         <div
-          className="pointer-events-none absolute inset-0 bg-cover bg-center scale-[1.02]"
+          className="pointer-events-none absolute inset-0 bg-cover bg-center scale-[1.02] -hue-rotate-15 saturate-110"
           style={{ backgroundImage: "url('/images/hero-bg.jpg')" }}
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#0B0F24]/92 via-[#181042]/88 to-[#3A22BF]/80"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#041030]/90 via-[#061844]/78 to-[#0052D4]/72"
           aria-hidden="true"
         />
-        <div className="pointer-events-none absolute inset-0 tr-dot-grid opacity-50" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-0 tr-dot-grid opacity-45" aria-hidden="true" />
 
         <Container className="relative max-w-[82.5rem] pt-6 pb-8 sm:pt-9 sm:pb-11">
           {/* Top Bar: Brand Trust Pill & Carousel Controls */}
           <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-white/15">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 backdrop-blur-sm px-3.5 py-1.5 text-xs font-semibold text-white">
-              <span className="h-2 w-2 rounded-full bg-emerald-400 shrink-0" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/10 backdrop-blur-sm pl-1.5 pr-3.5 py-1 text-xs font-semibold text-white">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white ring-1 ring-white/25">
+                <img
+                  src="/images/examnexa-logo.jpg"
+                  alt="ExamNexa"
+                  className="h-full w-full object-cover scale-[1.08]"
+                />
+              </span>
+              <span className="h-2 w-2 rounded-full bg-gold shrink-0" aria-hidden="true" />
               <span>{HOME_HERO.statusLabel} · {HOME_HERO.headline}</span>
             </div>
 
@@ -482,7 +489,7 @@ export default function HomePage() {
                         type="button"
                         tabIndex={idx === slideIndex ? 0 : -1}
                         onClick={() => jumpToSectionAndTab(slide.ctaTo, slide.categoryTab)}
-                        className="tr-sheen group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-gold hover:bg-amber-300 px-6 py-3 text-sm sm:text-base font-extrabold text-[#181042] shadow-lg transition-all"
+                        className="tr-sheen group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-gold hover:bg-amber-300 px-6 py-3 text-sm sm:text-base font-extrabold text-[#041030] shadow-lg transition-all"
                       >
                         <span>{slide.ctaLabel}</span>
                         <ArrowRight
@@ -526,15 +533,15 @@ export default function HomePage() {
                         <img
                           src={slide.image || '/images/hero-showcase.jpg'}
                           alt={`${slide.tag} exam preparation showcase`}
-                          className="h-40 sm:h-44 w-full object-cover"
+                          className="h-40 sm:h-44 w-full object-cover -hue-rotate-15 saturate-105"
                         />
                         <div
-                          className="absolute inset-0 bg-gradient-to-t from-[#0B0F24]/85 via-[#0B0F24]/20 to-transparent"
+                          className="absolute inset-0 bg-gradient-to-t from-[#041030]/85 via-[#061844]/25 to-transparent"
                           aria-hidden="true"
                         />
                         <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between gap-2">
                           <span className="text-xs font-bold text-white">{slide.tag}</span>
-                          <span className="rounded-full bg-gold px-2.5 py-0.5 text-[11px] font-extrabold text-[#181042]">
+                          <span className="rounded-full bg-gold px-2.5 py-0.5 text-[11px] font-extrabold text-[#041030]">
                             100% Free
                           </span>
                         </div>
@@ -599,7 +606,7 @@ export default function HomePage() {
                     className={[
                       'relative overflow-hidden min-h-[38px] rounded-full px-4 py-1.5 text-xs font-bold transition-all',
                       isActive
-                        ? 'bg-white text-[#181042] shadow-sm'
+                        ? 'bg-white text-[#041030] shadow-sm'
                         : 'border border-white/20 bg-white/10 text-white/85 hover:bg-white/20',
                     ].join(' ')}
                   >
@@ -734,7 +741,7 @@ export default function HomePage() {
                     <span className="font-medium">
                       {query.trim()
                         ? `Matches for "${query.trim()}"`
-                        : 'Quick Jump — Verified MasterTest Exams'}
+                        : 'Quick Jump — Verified ExamNexa Exams'}
                     </span>
                     <div className="flex items-center gap-2">
                       <label htmlFor="hero-level-select" className="sr-only">
@@ -842,7 +849,7 @@ export default function HomePage() {
         <Container className="max-w-[82.5rem]">
           <SectionHeader
             title="Explore Exams"
-            subtitle="Verified exam categories and study material hubs on MasterTest."
+            subtitle="Verified exam categories and study material hubs on ExamNexa."
             action={
               <Button
                 as={Link}
@@ -1237,7 +1244,7 @@ export default function HomePage() {
             <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
               <div className="lg:col-span-7 space-y-3">
                 <div className="flex items-center gap-2.5 flex-wrap">
-                  <span className="inline-flex items-center rounded-full bg-gold px-3 py-1 text-xs font-extrabold text-[#2A1D00]">
+                  <span className="inline-flex items-center rounded-full bg-gold px-3 py-1 text-xs font-extrabold text-[#041030]">
                     {BSEB_FEATURED_BANNER.badge}
                   </span>
                   <span className="inline-flex items-center rounded-full bg-[#2FD27F]/20 px-3 py-1 text-xs font-bold text-[#5CF0A5]">
@@ -1254,7 +1261,7 @@ export default function HomePage() {
                   <button
                     type="button"
                     onClick={() => jumpToSectionAndTab('/#prep-categories', 'bseb-10')}
-                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-gold hover:bg-amber-300 px-5 py-2.5 text-sm font-extrabold text-[#181042] shadow-sm transition-colors"
+                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-gold hover:bg-amber-300 px-5 py-2.5 text-sm font-extrabold text-[#041030] shadow-sm transition-colors"
                   >
                     <span>{BSEB_FEATURED_BANNER.ctaLabel}</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -1269,11 +1276,15 @@ export default function HomePage() {
               </div>
 
               <div className="lg:col-span-5">
-                <div className="overflow-hidden rounded-2xl border border-white/20 shadow-elevated">
+                <div className="relative overflow-hidden rounded-2xl border border-white/20 shadow-elevated">
                   <img
                     src={BSEB_FEATURED_BANNER.image || '/images/prep-banner.jpg'}
                     alt="BSEB Class 10 and 12 board exam preparation"
-                    className="h-48 sm:h-56 w-full object-cover"
+                    className="h-48 sm:h-56 w-full object-cover -hue-rotate-15 saturate-105"
+                  />
+                  <div
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#041030]/45 via-transparent to-[#005CE6]/20"
+                    aria-hidden="true"
                   />
                 </div>
               </div>
@@ -1369,13 +1380,13 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* 7. Why MasterTest & Teacher's Notes */}
+      {/* 7. Why ExamNexa & Teacher's Notes */}
       <section className="py-11 sm:py-14 bg-lavender-wash/60 border-b border-lavender-surface">
         <Container className="max-w-[82.5rem] space-y-12">
           <div id="why-mastertest" className="scroll-mt-20">
             <SectionHeader
-              title="Why Choose MasterTest"
-              subtitle="Built for speed, accuracy, and bilingual exam confidence."
+              title="Why Choose ExamNexa"
+              subtitle="Practice · Prepare · Succeed — built for bilingual exam confidence."
             />
 
             <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -1455,7 +1466,7 @@ export default function HomePage() {
           <div id="support" className="scroll-mt-20 space-y-6">
             <SectionHeader
               title="24×7 Student Support"
-              subtitle="Instant WhatsApp helpdesk and official MasterTest channels."
+              subtitle="Instant WhatsApp helpdesk and official ExamNexa channels."
               action={
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#16A34A]/10 px-3 py-1.5 text-xs font-bold text-[#16A34A]">
                   <Zap className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1590,13 +1601,25 @@ export default function HomePage() {
       >
         {previewExam && (
           <div className="space-y-5">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant={previewExam.status === 'coming-soon' ? 'warning' : 'success'}>
-                {previewExam.status === 'coming-soon'
-                  ? 'Coming Soon on mastertest.in'
-                  : 'Active Mock Test'}
-              </Badge>
-              <Badge variant="primary">{previewExam.pricing || '100% Free Web Access'}</Badge>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge variant={previewExam.status === 'coming-soon' ? 'warning' : 'success'}>
+                  {previewExam.status === 'coming-soon'
+                    ? 'Coming Soon on ExamNexa'
+                    : 'Active Mock Test'}
+                </Badge>
+                <Badge variant="primary">{previewExam.pricing || '100% Free Web Access'}</Badge>
+              </div>
+              <div className="inline-flex items-center gap-2 text-xs font-bold text-[#061844]">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white ring-1 ring-lavender-border shadow-sm">
+                  <img
+                    src="/images/examnexa-logo.jpg"
+                    alt="ExamNexa"
+                    className="h-full w-full object-cover scale-[1.08]"
+                  />
+                </span>
+                <span>ExamNexa</span>
+              </div>
             </div>
 
             {previewExam.meta ? (
@@ -1636,7 +1659,7 @@ export default function HomePage() {
             <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5 flex items-start gap-2.5 text-xs text-emerald-950">
               <CheckCircle2 className="h-4 w-4 text-[#16A34A] shrink-0 mt-0.5" aria-hidden="true" />
               <span>
-                100% Free Web Access — create your free MasterTest student account to start practicing.
+                100% Free Web Access — create your free ExamNexa student account to start practicing.
               </span>
             </div>
 

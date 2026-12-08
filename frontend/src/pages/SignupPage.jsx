@@ -4,7 +4,6 @@ import {
   AlertCircle,
   ArrowLeft,
   ArrowRight,
-  BookOpen,
   Check,
   Eye,
   EyeOff,
@@ -14,7 +13,7 @@ import {
   User,
 } from 'lucide-react';
 import { EXPLORE_EXAMS } from '../data/homeData.js';
-import { BRAND, CONTACT_INFO, saveStudentProfile } from '../data/siteConfig.js';
+import { CONTACT_INFO, saveStudentProfile } from '../data/siteConfig.js';
 import { signupUser } from '../services/authApi.js';
 import { Button } from '../components/ui/Button.jsx';
 import { Input } from '../components/ui/Input.jsx';
@@ -84,7 +83,7 @@ function evaluatePasswordStrength(password) {
 function getFriendlySignupError(err) {
   if (!err) return 'Could not create your account. Please try again.';
   if (err.code === 'NETWORK_ERROR' || err.status === 0) {
-    return 'MasterTest registration server is currently offline or unreachable. Start the backend service to register, or return home to practice all 34 free mock tests immediately.';
+    return 'ExamNexa registration server is currently offline or unreachable. Start the backend service to register, or return home to practice all 34 free mock tests immediately.';
   }
   return err.message || 'Registration failed. Please review your details and try again.';
 }
@@ -192,7 +191,7 @@ export default function SignupPage() {
 
       showToast(
         'Account created',
-        `Welcome to ${BRAND.name}, ${response.user.name}!`,
+        `Welcome to ExamNexa, ${response.user.name}!`,
         'success'
       );
       navigate('/', { replace: true });
@@ -209,12 +208,16 @@ export default function SignupPage() {
     <div className="min-h-[100dvh] w-full max-w-full overflow-x-hidden bg-white grid grid-cols-1 lg:grid-cols-[1.05fr_1fr]">
       {/* Left Brand & Visual Showcase Panel (Desktop) */}
       <aside
-        aria-label="MasterTest visual showcase"
-        style={{ backgroundImage: "url('/images/hero-bg.jpg')" }}
-        className="hidden lg:flex relative flex-col justify-between overflow-hidden bg-[#100933] bg-cover bg-center p-8 xl:p-12 text-white lg:min-h-[100dvh]"
+        aria-label="ExamNexa visual showcase"
+        className="hidden lg:flex relative flex-col justify-between overflow-hidden bg-[#041030] p-8 xl:p-12 text-white lg:min-h-[100dvh]"
       >
         <div
-          className="absolute inset-0 bg-gradient-to-br from-[#100933]/85 via-[#1C115A]/75 to-[#2D1A99]/80 pointer-events-none"
+          style={{ backgroundImage: "url('/images/hero-bg.jpg')" }}
+          className="absolute inset-0 bg-cover bg-center -hue-rotate-15 pointer-events-none"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-br from-[#041030]/90 via-[#061844]/80 to-[#0052D4]/75 pointer-events-none"
           aria-hidden="true"
         />
         <div className="tr-dot-grid absolute inset-0 opacity-35 pointer-events-none" aria-hidden="true" />
@@ -225,11 +228,20 @@ export default function SignupPage() {
             to="/"
             className="inline-flex items-center gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 border border-white/20 backdrop-blur-sm shadow-sm">
-              <BookOpen className="h-5 w-5 text-gold" aria-hidden="true" />
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white shadow-md ring-1 ring-white/25">
+              <img
+                src="/images/examnexa-logo.jpg"
+                alt="ExamNexa"
+                className="h-full w-full object-cover scale-[1.08]"
+              />
             </span>
-            <span className="font-display text-xl font-extrabold tracking-tight text-white">
-              {BRAND.name}
+            <span className="flex flex-col leading-none">
+              <span className="font-display text-xl font-extrabold tracking-tight text-white">
+                ExamNexa
+              </span>
+              <span className="mt-1 text-[11px] font-semibold text-[#38B6FF]">
+                Practice · Prepare · Succeed
+              </span>
             </span>
           </Link>
 
@@ -244,10 +256,10 @@ export default function SignupPage() {
           <div className="relative rounded-2xl border border-white/15 bg-white/10 p-2 backdrop-blur-md shadow-2xl overflow-hidden">
             <img
               src="/images/prep-banner.jpg"
-              alt="MasterTest student preparation for Bihar, SSC, Railway and BSEB exams"
-              className="w-full h-64 xl:h-80 object-cover rounded-xl"
+              alt="ExamNexa student preparation for Bihar, SSC, Railway and BSEB exams"
+              className="w-full h-64 xl:h-80 object-cover rounded-xl -hue-rotate-15"
             />
-            <span className="absolute bottom-5 left-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#100933]/80 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md shadow-lg">
+            <span className="absolute bottom-5 left-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#041030]/85 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md shadow-lg">
               <span className="h-2 w-2 rounded-full bg-coral tr-pulse-ring" aria-hidden="true" />
               34 Active Mock Tests · HI / EN
             </span>
@@ -283,15 +295,19 @@ export default function SignupPage() {
             to="/"
             className="flex lg:hidden items-center gap-2.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-primary-grad2 text-white shadow-sm">
-              <BookOpen className="h-4 w-4 text-gold" aria-hidden="true" />
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-[#C4DAFA]">
+              <img
+                src="/images/examnexa-logo.jpg"
+                alt="ExamNexa"
+                className="h-full w-full object-cover scale-[1.08]"
+              />
             </span>
             <span className="flex flex-col leading-none">
-              <span className="font-display text-base font-extrabold tracking-tight text-[#1E1E1E]">
-                {BRAND.name}
+              <span className="font-display text-base font-extrabold tracking-tight text-[#061844]">
+                ExamNexa
               </span>
               <span className="mt-0.5 text-[10px] font-semibold text-primary">
-                100% Free Web Access
+                Practice · Prepare · Succeed
               </span>
             </span>
           </Link>
@@ -308,7 +324,7 @@ export default function SignupPage() {
         {/* Centered Registration Form Column */}
         <div className="my-auto py-5 sm:py-6 w-full max-w-[28rem] mx-auto">
           <div className="space-y-1.5">
-            <h1 className="font-display text-2xl sm:text-[1.75rem] font-extrabold tracking-tight text-[#1E1E1E]">
+            <h1 className="font-display text-2xl sm:text-[1.75rem] font-extrabold tracking-tight text-[#061844]">
               Create your free account
             </h1>
             <p className="text-sm text-slate-600 leading-relaxed">
@@ -652,7 +668,7 @@ export default function SignupPage() {
       <Modal
         open={Boolean(legalModal)}
         onClose={() => setLegalModal(null)}
-        title={legalModal === 'terms' ? `${BRAND.name} Terms of Use` : `${BRAND.name} & ${BRAND.companionAppName} Privacy Policy`}
+        title={legalModal === 'terms' ? 'ExamNexa Terms of Use' : 'ExamNexa Privacy Policy'}
         description={
           legalModal === 'terms'
             ? 'Free web mock test access guidelines for students.'
@@ -663,7 +679,7 @@ export default function SignupPage() {
         {legalModal === 'terms' ? (
           <div className="space-y-3 text-sm leading-relaxed text-slate-600">
             <p>
-              {BRAND.name} provides 100% free web access to active mock test modules, BSEB Class 10 &amp; 12 practice sets, and Teacher&apos;s Notes for personal exam preparation.
+              ExamNexa provides 100% free web access to active mock test modules, BSEB Class 10 &amp; 12 practice sets, and Teacher&apos;s Notes for personal exam preparation.
             </p>
             <p>
               Accounts are intended for individual student progress and preference syncing. Automated scraping, redistribution, or misuse of authentication endpoints is not permitted.
@@ -678,7 +694,7 @@ export default function SignupPage() {
               We collect only the details you provide during registration (name, email, 10-digit mobile number, target exam, and preferred medium) to personalize your practice experience.
             </p>
             <p>
-              We never sell student contact details or require payment card information on {BRAND.name}. For privacy or account inquiries, contact {CONTACT_INFO.supportEmail}.
+              We never sell student contact details or require payment card information on ExamNexa. For privacy or account inquiries, contact {CONTACT_INFO.supportEmail}.
             </p>
           </div>
         )}

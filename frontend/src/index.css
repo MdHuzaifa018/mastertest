@@ -3,35 +3,35 @@
 @tailwind utilities;
 
 :root {
-  --color-primary: #3a22bf;
-  --color-primary-dark: #2d1a99;
-  --color-primary-grad: #5a3fe0;
-  --color-primary-grad-2: #6a4bff;
-  --color-muted-accent: #9186e1;
-  --color-primary-bg: rgba(58, 34, 191, 0.1);
-  --color-coral: #ff5a5f;
-  --color-coral-bg: rgba(255, 90, 95, 0.1);
-  --color-gold: #fbbf24;
-  --color-gold-deep: #d99815;
+  --color-primary: #005ce6;
+  --color-primary-dark: #003e9e;
+  --color-primary-grad: #0077ff;
+  --color-primary-grad-2: #00a6ff;
+  --color-muted-accent: #38b6ff;
+  --color-primary-bg: rgba(0, 92, 230, 0.1);
+  --color-coral: #ff6d00;
+  --color-coral-bg: rgba(255, 109, 0, 0.1);
+  --color-gold: #ffb300;
+  --color-gold-deep: #d97706;
   --color-background: #ffffff;
-  --color-background-secondary: #f8fafc;
-  --color-surface-purple: #ece9f9;
+  --color-background-secondary: #f4f8ff;
+  --color-surface-purple: #e6f0ff;
   --color-border-primary: #e2e8f0;
-  --color-border-purple: #cac4ed;
+  --color-border-purple: #c4dafa;
   --color-text-primary: #1e1e1e;
   --color-text-secondary: #475569;
   --color-text-muted: #64748b;
 
-  /* Legacy alias vars & CBT Exam Palette Tokens */
-  --bg-canvas: #f8fafc;
+  /* ExamNexa Navy & CBT Tokens */
+  --bg-canvas: #f4f8ff;
   --bg-surface: #ffffff;
   --bg-muted: #f1f5f9;
-  --brand-navy: #181042;
-  --brand-navy-deep: #0b0f24;
-  --brand-primary: #3a22bf;
-  --brand-primary-hover: #2d1a99;
+  --brand-navy: #061844;
+  --brand-navy-deep: #041030;
+  --brand-primary: #005ce6;
+  --brand-primary-hover: #003e9e;
   --border-subtle: #e2e8f0;
-  --border-strong: #cbd5e1;
+  --border-strong: #c4dafa;
 
   --status-answered: #16a34a;
   --status-not-answered: #dc2626;
@@ -67,16 +67,16 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #f1f5f9;
+    background: #f4f8ff;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #cac4ed;
+    background: #c4dafa;
     border-radius: 9999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #9186e1;
+    background: #38b6ff;
   }
 }
 
@@ -91,29 +91,29 @@
 
   .bg-exam-grid {
     background-image:
-      linear-gradient(to right, rgba(58, 34, 191, 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(58, 34, 191, 0.04) 1px, transparent 1px);
+      linear-gradient(to right, rgba(0, 92, 230, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 92, 230, 0.045) 1px, transparent 1px);
     background-size: 32px 32px;
   }
 
   .tr-hero-mesh {
-    background-color: #f6f4ff;
+    background-color: #f4f8ff;
     background-image:
-      radial-gradient(at 14% 20%, rgba(58, 34, 191, 0.16) 0px, transparent 48%),
-      radial-gradient(at 86% 18%, rgba(255, 90, 95, 0.14) 0px, transparent 45%),
-      radial-gradient(at 76% 82%, rgba(251, 191, 36, 0.14) 0px, transparent 48%),
-      radial-gradient(at 22% 84%, rgba(145, 134, 225, 0.16) 0px, transparent 50%);
+      radial-gradient(at 14% 20%, rgba(0, 92, 230, 0.14) 0px, transparent 48%),
+      radial-gradient(at 86% 18%, rgba(0, 166, 255, 0.14) 0px, transparent 45%),
+      radial-gradient(at 76% 82%, rgba(255, 179, 0, 0.14) 0px, transparent 48%),
+      radial-gradient(at 22% 84%, rgba(56, 182, 255, 0.14) 0px, transparent 50%);
   }
 
   .tr-gradient-text {
-    background: linear-gradient(96deg, #3a22bf 0%, #6a4bff 42%, #ff5a5f 100%);
+    background: linear-gradient(96deg, #005ce6 0%, #00a6ff 50%, #ff6d00 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
   .tr-dark-bento {
-    background: linear-gradient(135deg, #181042 0%, #2a1a86 52%, #3a22bf 100%);
+    background: linear-gradient(135deg, #041030 0%, #061844 52%, #0052d4 100%);
   }
 
   .tr-dot-grid {
@@ -147,13 +147,13 @@
 
 @keyframes tr-pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(255, 90, 95, 0.5);
+    box-shadow: 0 0 0 0 rgba(255, 109, 0, 0.5);
   }
   70% {
-    box-shadow: 0 0 0 8px rgba(255, 90, 95, 0);
+    box-shadow: 0 0 0 8px rgba(255, 109, 0, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(255, 90, 95, 0);
+    box-shadow: 0 0 0 0 rgba(255, 109, 0, 0);
   }
 }
 

@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import {
   ArrowUp,
-  BookOpen,
   Facebook,
   Instagram,
   Mail,
@@ -30,25 +29,34 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative bg-indigoDeep-footer text-slate-300">
+    <footer className="relative bg-[#041030] text-slate-300">
       <div
-        className="h-[3px] w-full bg-gradient-to-r from-primary via-coral to-gold"
+        className="h-[3px] w-full bg-gradient-to-r from-[#005CE6] via-[#00A6FF] to-[#FF6D00]"
         aria-hidden="true"
       />
       <Container size="xl" className="py-14 sm:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand & Socials */}
           <div className="lg:col-span-4 space-y-4">
-            <Link to="/" className="inline-flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-primary-grad2 border border-white/10">
-                <BookOpen className="h-5 w-5 text-gold" aria-hidden="true" />
+            <Link to="/" className="inline-flex items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-[#C4DAFA]">
+                <img
+                  src="/images/examnexa-logo.jpg"
+                  alt="ExamNexa"
+                  className="h-full w-full object-cover scale-[1.08]"
+                />
               </span>
-              <span className="font-display text-lg font-extrabold text-white tracking-tight">
-                {BRAND.name}
+              <span className="flex flex-col leading-none">
+                <span className="font-display text-lg font-extrabold text-white tracking-tight">
+                  {BRAND.name}
+                </span>
+                <span className="text-[11px] font-semibold text-[#38B6FF]">
+                  {BRAND.shortTagline}
+                </span>
               </span>
             </Link>
-            <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
-              {BRAND.shortTagline} 100% free web access across Bihar, SSC, Railway, Current Affairs, and BSEB Class 10 &amp; 12 mock tests.
+            <p className="text-sm text-slate-300/80 leading-relaxed max-w-sm">
+              {BRAND.footerDescription}
             </p>
             <div className="space-y-1.5 text-xs text-slate-400 pt-1">
               <p className="flex items-center gap-2">
@@ -59,7 +67,7 @@ export function Footer() {
                 </span>
               </p>
               <p className="flex items-center gap-2">
-                <Mail className="h-3.5 w-3.5 text-primary-light shrink-0" aria-hidden="true" />
+                <Mail className="h-3.5 w-3.5 text-[#38B6FF] shrink-0" aria-hidden="true" />
                 <span>{CONTACT_INFO.supportEmail}</span>
               </p>
             </div>
@@ -73,7 +81,7 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={item.label}
-                    className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:border-primary-light hover:bg-primary/20 transition-colors"
+                    className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:border-[#38B6FF] hover:bg-[#005CE6]/25 transition-colors"
                   >
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </a>
@@ -108,7 +116,7 @@ export function Footer() {
             <h3 className="font-display text-sm font-bold text-white mb-4">
               Student Desk
             </h3>
-            <div className="rounded-2xl bg-indigoDeep-900/90 border border-white/10 p-4 space-y-3">
+            <div className="rounded-2xl bg-[#061844] border border-white/10 p-4 space-y-3">
               <p className="text-xs text-slate-300 leading-relaxed">
                 Need help finding a mock test or reporting a question? Chat on WhatsApp 24×7 (avg. &lt; 2 min).
               </p>
@@ -127,7 +135,7 @@ export function Footer() {
 
         <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <p>
-            &copy; {BRAND.copyrightYear} {BRAND.name} &amp; {BRAND.companionAppName}. All rights reserved. Made in India.
+            &copy; {BRAND.copyrightYear} {BRAND.name}. All rights reserved. {BRAND.shortTagline}
           </p>
           <button
             type="button"

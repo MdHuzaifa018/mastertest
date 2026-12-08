@@ -93,7 +93,7 @@ export async function apiRequest(
       });
     }
     throw new ApiError(
-      'Unable to reach the MasterTest exam server. Please ensure the backend service is running.',
+      'Unable to reach the ExamNexa exam server. Please ensure the backend service is running.',
       {
         status: 0,
         code: 'NETWORK_ERROR',
