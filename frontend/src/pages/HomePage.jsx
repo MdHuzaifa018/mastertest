@@ -29,6 +29,7 @@ import {
   Search,
   Send,
   ShieldCheck,
+  Smartphone,
   Sparkles,
   Star,
   Target,
@@ -895,6 +896,54 @@ export default function HomePage() {
                 </button>
               );
             })}
+          </div>
+        </Container>
+      </section>
+
+      {/* Full-Width Elevated ExamNexa App Promo Banner */}
+      <section
+        id="examnexa-app"
+        className="scroll-mt-20 py-8 sm:py-10 bg-white border-b border-lavender-surface"
+      >
+        <Container className="max-w-[82.5rem]">
+          <div className="rounded-2xl sm:rounded-3xl overflow-hidden border border-[#C4DAFA] bg-[#061844] shadow-elevated">
+            <img
+              src="/images/examnexa-app-banner.jpg"
+              alt="ExamNexa — Practice, Prepare, Succeed. Online MCQ Practice & Mock Test App on Google Play Store"
+              className="w-full h-auto block"
+            />
+            <div className="bg-[#F4F8FF] border-t border-[#C4DAFA] px-4 py-3 sm:px-6 sm:py-3.5 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-primary text-white">
+                  <Smartphone className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <p className="font-display text-xs sm:text-sm font-bold text-[#061844]">
+                  ExamNexa App — 100% Free MCQ &amp; Mock Test Practice
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <Button
+                  as="a"
+                  href="https://play.google.com/store/search?q=Exam%20Nexa&c=apps"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="navy"
+                  size="sm"
+                >
+                  Find on Google Play
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </Button>
+                <Button
+                  as={Link}
+                  to={student ? '/#popular-series' : '/signup'}
+                  variant="primary"
+                  size="sm"
+                >
+                  Practice Free on Web
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Button>
+              </div>
+            </div>
           </div>
         </Container>
       </section>
