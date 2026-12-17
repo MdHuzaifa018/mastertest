@@ -588,56 +588,39 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* 5-Tab Slide Selector Pills with Animated Progress Bar */}
+          {/* Clean Centered Pagination Dots */}
           <div
-            className="mt-7 flex flex-wrap items-center justify-between gap-3"
+            className="mt-6 flex items-center justify-center gap-2"
             role="tablist"
-            aria-label="Choose hero slide category"
+            aria-label="Hero slide pagination"
           >
-            <div className="flex flex-wrap items-center gap-2">
-              {HERO_SLIDES.map((s, idx) => {
-                const isActive = idx === slideIndex;
-                return (
-                  <button
-                    key={s.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => handleSelectSlide(idx)}
-                    className={[
-                      'relative overflow-hidden min-h-[38px] rounded-full px-4 py-1.5 text-xs font-bold transition-all',
-                      isActive
-                        ? 'bg-white text-[#041030] shadow-sm'
-                        : 'border border-white/20 bg-white/10 text-white/85 hover:bg-white/20',
-                    ].join(' ')}
-                  >
-                    <span className="relative z-10">{s.tag}</span>
-                    {isActive && (
-                      <span
-                        className="absolute bottom-0 left-0 h-[3px] bg-gradient-to-r from-primary via-coral to-gold transition-all duration-75"
-                        style={{ width: `${sliderPaused ? 100 : Math.min(100, slideProgress)}%` }}
-                        aria-hidden="true"
-                      />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="hidden sm:flex items-center gap-1.5">
-              {HERO_SLIDES.map((s, idx) => (
+            {HERO_SLIDES.map((s, idx) => {
+              const isActive = idx === slideIndex;
+              return (
                 <button
                   key={`dot-${s.id}`}
                   type="button"
-                  aria-label={`Jump to slide ${idx + 1}`}
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-label={`Slide ${idx + 1}: ${s.tag}`}
                   onClick={() => handleSelectSlide(idx)}
                   className={[
-                    'h-2 rounded-full transition-all',
-                    idx === slideIndex ? 'w-7 bg-gold' : 'w-2 bg-white/35 hover:bg-white/60',
+                    'relative h-2 rounded-full overflow-hidden transition-all',
+                    isActive
+                      ? 'w-8 bg-white/25'
+                      : 'w-2 bg-white/35 hover:bg-white/60',
                   ].join(' ')}
-                />
-              ))}
-            </div>
+                >
+                  {isActive && (
+                    <span
+                      className="block h-full rounded-full bg-gold transition-all duration-75"
+                      style={{ width: `${sliderPaused ? 100 : Math.min(100, slideProgress)}%` }}
+                      aria-hidden="true"
+                    />
+                  )}
+                </button>
+              );
+            })}
           </div>
         </Container>
       </section>
@@ -906,7 +889,7 @@ export default function HomePage() {
         className="scroll-mt-20 py-8 sm:py-10 bg-white border-b border-lavender-surface"
       >
         <Container className="max-w-[82.5rem]">
-          <div className="rounded-2xl sm:rounded-3xl overflow-hidden border border-[#C4DAFA] bg-[#061844] shadow-elevated">
+          <div className="rounded-2xl sm:rounded-3xl overflow-hidden border border-[#C4DAFA] bg-[#041030] shadow-elevated">
             <img
               src="/images/examnexa-app-banner.jpg"
               alt="ExamNexa — Practice, Prepare, Succeed. Online MCQ Practice & Mock Test App on Google Play Store"
