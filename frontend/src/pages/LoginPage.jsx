@@ -28,6 +28,12 @@ const RESEND_COOLDOWN_SEC = 45;
 
 const LEFT_PANEL_CHIPS = ['Bihar & SSC', 'BSEB 10 & 12', '100% Free'];
 
+const LEFT_PANEL_METRICS = [
+  { value: '34', label: 'Active Tests' },
+  { value: '23', label: 'BSEB Subjects' },
+  { value: 'HI / EN', label: 'Bilingual CBT' },
+];
+
 function parseIdentifier(rawValue) {
   const trimmed = rawValue.trim();
   if (!trimmed) {
@@ -264,11 +270,11 @@ export default function LoginPage() {
     : 'Email or 10-digit Mobile';
 
   return (
-    <div className="min-h-[100dvh] w-full max-w-full overflow-x-hidden bg-white grid grid-cols-1 lg:grid-cols-[1.05fr_1fr]">
+    <div className="min-h-[100dvh] w-full max-w-full overflow-x-clip bg-white grid grid-cols-1 lg:grid-cols-[1.05fr_1fr]">
       {/* Left Brand & Visual Showcase Panel (Desktop) */}
       <aside
         aria-label="ExamNexa visual showcase"
-        className="hidden lg:flex relative flex-col justify-between overflow-hidden bg-[#041030] p-8 xl:p-12 text-white lg:min-h-[100dvh]"
+        className="hidden lg:flex lg:sticky lg:top-0 lg:h-[100dvh] relative flex-col justify-between gap-4 overflow-hidden bg-[#041030] p-7 xl:p-10 text-white"
       >
         <div
           style={{ backgroundImage: "url('/images/hero-bg.jpg')" }}
@@ -310,18 +316,34 @@ export default function LoginPage() {
           </span>
         </div>
 
-        {/* Center: Framed Showcase Illustration */}
-        <div className="relative z-10 my-auto py-6">
-          <div className="relative rounded-2xl border border-white/15 bg-white/10 p-2 backdrop-blur-md shadow-2xl overflow-hidden">
+        {/* Center: Framed Showcase Illustration + 3-Column Metric Strip */}
+        <div className="relative z-10 flex-1 min-h-0 flex flex-col justify-center gap-3.5">
+          <div className="relative flex-1 min-h-[220px] max-h-[380px] rounded-2xl border border-white/15 bg-white/10 p-2 backdrop-blur-md shadow-2xl overflow-hidden">
             <img
               src="/images/hero-showcase.jpg"
               alt="ExamNexa bilingual online CBT exam preparation workspace"
-              className="w-full h-64 xl:h-80 object-cover rounded-xl -hue-rotate-15"
+              className="w-full h-full object-cover rounded-xl -hue-rotate-15"
             />
-            <span className="absolute bottom-5 left-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#041030]/85 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md shadow-lg">
+            <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#041030]/85 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md shadow-lg">
               <span className="h-2 w-2 rounded-full bg-coral tr-pulse-ring" aria-hidden="true" />
               34 Active Mock Tests · HI / EN
             </span>
+          </div>
+
+          <div className="grid grid-cols-3 gap-2.5">
+            {LEFT_PANEL_METRICS.map((metric) => (
+              <div
+                key={metric.label}
+                className="rounded-xl border border-white/15 bg-white/10 px-3 py-2.5 backdrop-blur-md"
+              >
+                <p className="font-display text-sm xl:text-base font-extrabold text-gold leading-tight tabular-nums">
+                  {metric.value}
+                </p>
+                <p className="mt-0.5 text-[11px] font-medium text-white/85 leading-tight">
+                  {metric.label}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
 
